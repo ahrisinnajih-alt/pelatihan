@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>TEKA-TEKI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background-color: #f0f8ff;
+            text-align: center;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        .container {
+            margin-top: 30px;
+        }
+        input[type="text"] {
+            width: 300px;
+            padding: 10px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-left: 10px;
+        }
+        .feedback {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>TEKA-TEKI</h1>
+
+    <div class="container">
+        <p>
+            Aku adalah seekor hewan. Jumlah kakiku ada empat buah. Aku memiliki ekor. Aku juga memiliki belalai.<br>
+            <strong>Siapakah aku?</strong>
+        </p>
+        <input type="text" id="jawaban" placeholder="Tulis jawaban di sini">
+        <button onclick="periksaJawaban()">Kirim</button>
+
+        <div class="feedback" id="feedback"></div>
+    </div>
+
+    <script>
+        function periksaJawaban() {
+            var jawaban = document.getElementById("jawaban").value.trim().toLowerCase();
+            var feedback = document.getElementById("feedback");
+
+            if (jawaban === "gajah") {
+                feedback.style.color = "green";
+                feedback.textContent = "Jawaban Anda benar, hebat";
+            } else {
+                feedback.style.color = "red";
+                feedback.textContent = "Jawaban Anda salah, silahkan coba lagi.";
+            }
+        }
+    </script>
+
+</body>
+</html>
